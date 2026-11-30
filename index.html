@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitals for Mac</title>
-<meta name="description" content="Vitals is a free menu bar app that shows your Mac's CPU, GPU, memory, network, power, battery, disk and fans in plain words, with Keep Awake, fan control, Manage Files and an Uninstaller built in.">
+<meta name="description" content="Vitals is a free menu bar app that shows your Mac's CPU, GPU, memory, network, power, battery, disk and fans in plain words, with Keep Awake, fan control, clipboard history, Manage Files and an Uninstaller built in.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +65,11 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .cta .row{display:flex;gap:12px;flex-wrap:wrap}
 .cta small{color:rgba(255,255,255,.8);font-size:14px}
+.btn.big{min-height:62px;padding:0 30px;border-radius:14px;font-size:clamp(17px,1.7vw,19px);font-weight:700;box-shadow:0 12px 32px rgba(4,30,70,.35)}
+.btn.big svg{width:22px;height:22px}
+.cta .safe{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+.cta .safe svg{width:18px;height:18px;flex:none}
+.cta .safe:hover{text-decoration:underline}
 .screen{position:relative;margin:clamp(36px,5vw,60px) auto 0;max-width:1240px;aspect-ratio:16/9.2;border-radius:18px 18px 0 0;overflow:hidden;background:#0b2a4a;box-shadow:0 -1px 0 rgba(255,255,255,.18) inset}
 .screen>svg.wall{position:absolute;inset:0;width:100%;height:100%}
 .menubar{position:absolute;left:0;right:0;top:0;height:30px;background:rgba(8,22,40,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 14px;color:#eef;font-size:13px}
@@ -78,6 +83,36 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .facts ul{list-style:none;margin:0 auto;padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;max-width:1240px;color:var(--soft);font-size:15px}
 .facts li{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.facts a{color:inherit}
+.facts a:hover{color:var(--teal)}
+.tour{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stage{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--hero1),var(--hero2))}
+.stage figure{position:absolute;inset:0;margin:0;padding:5%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s}
+.stage figure.on{opacity:1;transform:none}
+.stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+.stage .play{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(8,22,40,.6);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stage .play svg{width:18px;height:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{display:block;width:100%;text-align:left;font:inherit;color:var(--soft);background:none;border:0;border-left:3px solid var(--line);padding:10px 16px;cursor:pointer;position:relative}
+.steps b{display:block;color:var(--ink);font-weight:600}
+.steps li.on button{color:var(--ink);background:var(--card);border-radius:0 12px 12px 0}
+.steps i{position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--teal)}
+.steps li.on i{animation:fill var(--t) linear forwards}
+.steps.paused li.on i{animation-play-state:paused}
+@keyframes fill{to{height:100%}}
+.install{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.install li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;counter-increment:s}
+.install li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#07101b);font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:14px}
+.install p{color:var(--soft);font-size:15px;margin-top:8px}
+.asks{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+.asks dl{margin:0;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:0}
+.asks dt,.asks dd{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.asks dt{font-weight:600;padding-right:20px}
+.asks dd{color:var(--soft)}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trust article{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.trust article>p{color:var(--soft);font-size:15px}
+.trust .more{margin-top:auto;font-weight:600;font-size:15px}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
 .head p{color:var(--soft);font-size:17px}
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
@@ -106,6 +141,11 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .icons figure{margin:0;padding:8px 12px;border-radius:10px;background:light-dark(#e6eef8,#18243a);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
 .icons img{height:22px;width:auto}
 .awake{background:linear-gradient(180deg,light-dark(#eafaf4,#0b1d17),var(--bg))}
+.clip{background:linear-gradient(180deg,light-dark(#fff6e5,#1c1608),var(--bg))}
+.clip .copy{--c:#FAB840}
+.duo.clipscreen{margin-top:48px;grid-template-columns:minmax(0,1fr);max-width:900px}
+.clip video{width:100%;height:auto;border-radius:18px;background:#0b2a4a;filter:drop-shadow(0 20px 40px rgba(0,0,0,.25))}
+.keys{display:inline-block;font:600 .9em Inter,sans-serif;padding:1px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 .awake .copy{--c:#30D158}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{min-width:56px;text-align:center;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;font-variant-numeric:tabular-nums}
@@ -173,9 +213,10 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--soft)}
-@media (max-width:960px){.duo,.reviews{grid-template-columns:minmax(0,1fr)}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:820px){.hero-top,.head,.split{grid-template-columns:minmax(0,1fr)}.split.rev>.shot{order:0}.shot img{max-height:560px}.starts{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
-@media (max-width:600px){.screen{aspect-ratio:4/5}.win{display:none}.panel{right:50%;transform:translateX(50%)}.menubar .dim.t{display:none}.duo article{grid-template-columns:minmax(0,1fr)}.priv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1080px){.install{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:960px){.duo,.reviews,.tour,.asks{grid-template-columns:minmax(0,1fr)}.priv,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.hero-top,.head,.split{grid-template-columns:minmax(0,1fr)}.install{grid-template-columns:minmax(0,1fr)}.asks dl{grid-template-columns:minmax(0,1fr)}.asks dd{border-top:0;padding-top:0}.split.rev>.shot{order:0}.shot img{max-height:560px}.starts{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media (max-width:600px){.screen{aspect-ratio:4/5}.win{display:none}.panel{right:50%;transform:translateX(50%)}.menubar .dim.t{display:none}.duo article{grid-template-columns:minmax(0,1fr)}.priv,.trust{grid-template-columns:minmax(0,1fr)}.btn.big{width:100%;justify-content:center;white-space:normal;text-align:center}.stage{aspect-ratio:3/4}}
 @media (prefers-reduced-motion:no-preference){.panel{animation:drop .7s cubic-bezier(.2,.8,.2,1) .2s both}@keyframes drop{from{opacity:0;translate:0 -18px}to{opacity:1;translate:0 0}}}
 </style>
 </head>
@@ -185,10 +226,13 @@ footer a{color:var(--soft)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" alt="">Vitals</a>
     <div class="links">
+      <a href="#tour">Tour</a>
       <a href="#readings">Readings</a>
       <a href="#keep-awake">Keep Awake</a>
       <a href="#manage-files">Manage Files</a>
-      <a href="#privacy">Privacy</a>
+      <a href="#clipboard">Clipboard</a>
+      <a href="#trust">Trust</a>
+      <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
       <a href="#reviews">Reviews</a>
     </div>
@@ -200,14 +244,16 @@ footer a{color:var(--soft)}
   <div class="wrap hero-top">
     <div>
       <h1>Your Mac's vital signs, one click away</h1>
-      <p class="sub">Vitals lives in your menu bar and tells you in one sentence whether anything needs attention. If something does, it names the app slowing your Mac and lets you quit it. It also keeps your Mac awake, controls the fans, tidies folders and removes apps cleanly.</p>
+      <p class="sub">Vitals lives in your menu bar and tells you in one sentence whether anything needs attention. If something does, it names the app slowing your Mac and lets you quit it. It also keeps your Mac awake, controls the fans, remembers what you copy, tidies folders and removes apps cleanly.</p>
     </div>
     <div class="cta">
+      <a class="btn main big" href="https://github.com/bodhiswattam05/Vitals/releases/download/v1.4/Vitals-1.4.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download Vitals – Free for Mac</a>
+      <small>Version 1.4 · 2.9 MB download · macOS 14 Sonoma or later · Apple silicon and Intel</small>
+      <a class="safe" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Signed and notarized by Apple</a>
       <div class="row">
-        <a class="btn main" href="https://github.com/bodhiswattam05/Vitals/releases/download/v1.4/Vitals-1.4.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download for Mac</a>
-        <a class="btn ghost" href="#readings">See what it shows</a>
+        <a class="btn ghost" href="#tour">Watch the 20-second tour</a>
+        <a class="btn ghost" href="#install">How to install</a>
       </div>
-      <small>Free · Version 1.4 · macOS 14 Sonoma or later</small>
     </div>
   </div>
 
@@ -242,10 +288,25 @@ footer a{color:var(--soft)}
     <li>Free, no account</li>
     <li>Apple silicon and Intel</li>
     <li>2.9 MB download</li>
-    <li>Signed and notarized by Apple</li>
-    <li>No analytics or tracking</li>
-    <li>Updates itself</li>
+    <li><a href="#trust">Signed and notarized by Apple</a></li>
+    <li><a href="#privacy">No analytics or tracking</a></li>
+    <li><a href="#trust">Updates itself</a></li>
   </ul>
+</section>
+
+<section class="band" id="tour">
+  <div class="wrap">
+    <div class="head">
+      <h2>See it in 20 seconds</h2>
+      <p>A quick tour of the real app. Click any step to jump to it.</p>
+    </div>
+    <div class="tour">
+      <div class="stage" id="stage" role="region" aria-roledescription="slideshow" aria-label="Vitals tour">
+        <button type="button" class="play" id="play" aria-label="Pause the tour"></button>
+      </div>
+      <ol class="steps paused" id="steps"></ol>
+    </div>
+  </div>
 </section>
 
 <section class="band" id="readings">
@@ -345,6 +406,33 @@ footer a{color:var(--soft)}
   </div>
 </section>
 
+<section class="band clip" id="clipboard">
+  <div class="wrap split">
+    <div class="copy">
+      <h2>Everything you copied, one shortcut away</h2>
+      <p class="lead">Turn on clipboard history and Vitals keeps the text, images and files you copy. Press <span class="keys">⇧⌘V</span> in any app to find one again, then paste it with <span class="keys">⌘V</span>.</p>
+      <ul class="ticks">
+        <li><b>Find it fast:</b> search as you type, move with the arrow keys and press Return, or press ⌘1 to ⌘9.</li>
+        <li><b>Pin what you reuse.</b> Pinned entries stay at the top and are never cleared.</li>
+        <li><b>Preview</b> long text and images before you copy them.</li>
+        <li><b>Your shortcut:</b> pick a different one in the Clipboard screen.</li>
+        <li><b>Private:</b> off until you turn it on, saved only on this Mac, and copies that password managers mark as private are skipped.</li>
+      </ul>
+    </div>
+    <div class="shot">
+      <video id="clipdemo" autoplay muted loop playsinline preload="metadata" poster="img/clipboard-demo-poster.webp" aria-label="The clipboard history window: moving through entries, searching for git, and previewing an entry">
+        <source src="img/clipboard-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <div class="wrap duo clipscreen">
+    <article>
+      <div><h3>The Clipboard screen</h3><p>Open the Clipboard tile in the panel to turn history on, choose your shortcut, and search, reorder, pin, copy or delete entries.</p></div>
+      <div><img class="d" src="img/clipboard-panel.webp" alt="The Clipboard screen in the Vitals panel, with Save clipboard history on, the ⇧⌘V shortcut and a list of entries" loading="lazy"><img class="l" src="img/clipboard-panel-light.webp" alt="The Clipboard screen in light appearance" loading="lazy"></div>
+    </article>
+  </div>
+</section>
+
 <section class="band tint">
   <div class="wrap">
     <div class="head">
@@ -368,13 +456,78 @@ footer a{color:var(--soft)}
   <div class="wrap">
     <div class="head">
       <h2>Your readings stay on your Mac</h2>
-      <p>Vitals keeps its history in memory and forgets it when it quits. Nothing is uploaded.</p>
+      <p>Readings stay in memory and are forgotten when Vitals quits. Clipboard history is off until you turn it on, and then it's saved only on this Mac. Nothing is uploaded.</p>
     </div>
     <div class="priv">
       <div><h3>No tracking</h3><p>No analytics, no crash reporting, no ads, no account.</p></div>
       <div><h3>Only one request</h3><p>A daily update check against the GitHub release feed, verified with a signing key.</p></div>
       <div><h3>Asks only when needed</h3><p>Notifications at first launch. A password only for lid-closed mode. Approval only if you turn on fan control.</p></div>
       <div><h3>Signed and notarized</h3><p>Developer ID signed, notarized by Apple, Hardened Runtime on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="trust">
+  <div class="wrap">
+    <div class="head">
+      <h2>Safe to download</h2>
+      <p>Each point below is something you can check yourself.</p>
+    </div>
+    <div class="trust">
+      <article>
+        <h3>Notarized by Apple</h3>
+        <p>Signed with a Developer ID and checked by Apple before every release.</p>
+        <a class="more" href="#check">How to check</a>
+      </article>
+      <article>
+        <h3>Private by design</h3>
+        <p>No analytics, no ads, no account. Nothing is uploaded.</p>
+        <a class="more" href="#privacy">Privacy details</a>
+      </article>
+      <article>
+        <h3>Runs on your Mac</h3>
+        <p>macOS 14 Sonoma or later, on Apple silicon and Intel.</p>
+        <a class="more" href="#faq">Compatibility</a>
+      </article>
+      <article>
+        <h3>Open release history</h3>
+        <p id="latest">Every version is on GitHub, with its notes.</p>
+        <a class="more" href="https://github.com/bodhiswattam05/Vitals/releases">All releases</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <div class="head">
+      <h2>Install in a minute</h2>
+      <p>No installer and no account. Vitals is a single app that you drag into Applications.</p>
+    </div>
+    <ol class="install">
+      <li><h3>Download</h3><p>Click Download. Your browser saves the Vitals disk image to the Downloads folder.</p></li>
+      <li><h3>Drag to Applications</h3><p>Double-click the disk image. In the window that opens, drag Vitals onto the Applications folder.</p></li>
+      <li><h3>Open Vitals</h3><p>Open Vitals from Applications. macOS tells you that Apple checked it for malicious software. Click Open. You can then eject the disk image.</p></li>
+      <li><h3>Find it in the menu bar</h3><p>Vitals has no Dock icon. Its icon appears near the clock at the top right. If your menu bar is full, hold ⌘ and drag other icons to make room.</p></li>
+      <li><h3>Allow notifications</h3><p>macOS asks if Vitals can send notifications. They tell you when Keep Awake is about to end, and when a Manage Files rule says "let me know".</p></li>
+    </ol>
+    <div class="asks">
+      <div>
+        <h3>What it may ask for later</h3>
+        <p style="color:var(--soft);margin-top:8px">Each request comes only when you turn on the feature that needs it.</p>
+      </div>
+      <dl>
+        <dt>Administrator password, once</dt>
+        <dd>When you first turn on "Keep going with the lid closed". Vitals adds one rule that lets it switch only that power setting.</dd>
+        <dt>Login Items approval</dt>
+        <dd>When you click Allow fan control. macOS asks you to turn on the fan helper in System Settings › General › Login Items. You can remove it with one click.</dd>
+        <dt>Finder password</dt>
+        <dd>When the Uninstaller moves files that your user account can't move, such as files in /Library.</dd>
+        <dt>Paste from Other Apps</dt>
+        <dd>If you turn on clipboard history, macOS may ask before Vitals reads what you copy. Allow Vitals in System Settings › Privacy & Security › Paste from Other Apps.</dd>
+        <dt>Open at login</dt>
+        <dd>Off at first. Turn it on in the settings menu to start Vitals when you log in.</dd>
+      </dl>
     </div>
   </div>
 </section>
@@ -388,6 +541,8 @@ footer a{color:var(--soft)}
       <details><summary>Why isn't it on the Mac App Store?</summary><div class="a">To read hardware sensors, list what every app is doing and switch lid-closed sleep, Vitals can't run in the App Store sandbox. Instead it's signed with a Developer ID and notarized by Apple.</div></details>
       <details><summary>Why does it ask for my password?</summary><div class="a">Only the first time you turn on "Keep going with the lid closed". Vitals adds one rule that lets admin users switch that single power setting, so later it toggles without asking again.</div></details>
       <details><summary>Is manual fan control safe?</summary><div class="a">The fans return to System control on their own if Vitals quits, the Mac sleeps, Vitals stops checking in for 15 seconds, macOS reports serious heat or the processor reaches 100 °C.</div></details>
+      <details id="check"><summary>How can I check that Vitals is notarized?</summary><div class="a">Run <code>spctl -a -vv /Applications/Vitals.app</code> in Terminal. It shows <code>source=Notarized Developer ID</code>.</div></details>
+      <details><summary>Is clipboard history private?</summary><div class="a">It's off until you tick "Save clipboard history" in the Clipboard screen. Entries are saved only on this Mac, in Vitals' Application Support folder, and never uploaded. Copies that password managers mark as private are skipped. You can delete one entry, or clear everything that isn't pinned, at any time.</div></details>
       <details><summary>How does it update?</summary><div class="a">Vitals checks for updates once a day and every update is checked against a signing key. You can also use Check for Updates… in the settings menu.</div></details>
       <details><summary>How do I uninstall Vitals?</summary><div class="a">
         <ol>
@@ -447,7 +602,7 @@ footer a{color:var(--soft)}
     <h2>Give your Mac a check-up</h2>
     <p>Free, 2.9 MB, and ready in your menu bar in seconds.</p>
     <div class="row">
-      <a class="btn main" href="https://github.com/bodhiswattam05/Vitals/releases/download/v1.4/Vitals-1.4.dmg">Download Vitals 1.4</a>
+      <a class="btn main big" href="https://github.com/bodhiswattam05/Vitals/releases/download/v1.4/Vitals-1.4.dmg">Download Vitals 1.4</a>
       <a class="btn ghost" href="https://github.com/bodhiswattam05/Vitals">View on GitHub</a>
     </div>
   </div>
@@ -486,6 +641,74 @@ footer a{color:var(--soft)}
     if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
+}
+{
+  // The tour: real screenshots, about 20 seconds in all. Each step's progress bar is a CSS
+  // animation, and its animationend moves the tour on, so pausing the animation pauses the tour.
+  const scenes = [
+    ["dropdown","Click the menu bar icon","One sentence tells you if anything needs attention."],
+    ["dropdown-alert","It names the cause","When one app slows your Mac, quit it right there."],
+    ["detail-cpu","Open any reading","See the last hour and the apps behind the number."],
+    ["app-detail","Every app has a page","Check its processes and end one that's stuck."],
+    ["keep-awake-options","Keep your Mac awake","Pick a time. The menu bar shows what's left."],
+    ["fans","Take over the fans","Quiet, Medium or Full, with safety built in."],
+    ["manage-files-window","Tidy folders with rules","Preview where each file goes, then turn the rule on."],
+    ["clipboard-preview","Find what you copied","Press ⇧⌘V in any app, search, and copy it again."]
+  ];
+  const stage = document.getElementById("stage"), steps = document.getElementById("steps"), play = document.getElementById("play");
+  steps.style.setProperty("--t", "2500ms");
+  stage.insertAdjacentHTML("afterbegin", scenes.map(([k,t], i) =>
+    `<figure aria-hidden="true"><img class="d" src="img/${k}.webp" alt="${t}"${i ? ' loading="lazy"' : ""}><img class="l" src="img/${k}-light.webp" alt="${t}, light"${i ? ' loading="lazy"' : ""}></figure>`
+  ).join(""));
+  steps.innerHTML = scenes.map(([,t,d]) => `<li><button type="button"><i></i><b>${t}</b>${d}</button></li>`).join("");
+  const figs = stage.querySelectorAll("figure"), items = steps.querySelectorAll("li");
+  const icons = {
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+  };
+  let at = 0, userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = i => {
+    at = i;
+    items.forEach(li => li.classList.remove("on"));
+    void steps.offsetWidth; // restarts the bar when the same step is shown again
+    items.forEach((li, n) => { li.classList.toggle("on", n === i); li.querySelector("button").setAttribute("aria-current", n === i ? "step" : "false"); });
+    figs.forEach((f, n) => { f.classList.toggle("on", n === i); f.setAttribute("aria-hidden", n === i ? "false" : "true"); });
+  };
+  const setPlaying = on => {
+    steps.classList.toggle("paused", !on);
+    play.innerHTML = on ? icons.pause : icons.play;
+    play.setAttribute("aria-label", on ? "Pause the tour" : "Play the tour");
+  };
+  steps.addEventListener("animationend", () => show((at + 1) % scenes.length));
+  items.forEach((li, n) => li.querySelector("button").addEventListener("click", () => show(n)));
+  play.addEventListener("click", () => {
+    userPaused = !steps.classList.contains("paused");
+    setPlaying(!userPaused);
+  });
+  show(0);
+  setPlaying(false);
+  const clip = document.getElementById("clipdemo");
+  if (userPaused) { clip.removeAttribute("autoplay"); clip.pause(); clip.controls = true; }
+  // Play only while the tour is on screen, unless the visitor paused it or prefers less motion.
+  new IntersectionObserver(entries => {
+    const visible = entries.some(en => en.isIntersecting);
+    if (!userPaused) setPlaying(visible);
+  }, { threshold: .5 }).observe(stage);
+}
+{
+  // "How to check" opens its FAQ answer as well as jumping to it.
+  document.querySelectorAll('a[href="#check"]').forEach(a => a.addEventListener("click", () => { document.getElementById("check").open = true; }));
+  // The latest release comes from GitHub, so it stays current without editing the page.
+  const latest = document.getElementById("latest");
+  const day = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
+  new IntersectionObserver((entries, obs) => {
+    if (!entries.some(en => en.isIntersecting)) return;
+    obs.disconnect();
+    fetch("https://api.github.com/repos/bodhiswattam05/Vitals/releases/latest")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(r => { latest.textContent = `Latest: ${r.name || r.tag_name}, ${day.format(new Date(r.published_at))}. Every version is on GitHub, with its notes.`; })
+      .catch(() => {});
+  }, { rootMargin: "600px" }).observe(latest);
 }
 </script>
 <script type="module">
