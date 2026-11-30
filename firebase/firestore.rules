@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Reviews from the Vitals website.
+// Visitors sign in anonymously (no account, nothing to fill in), so each
+// browser has a uid. The review's document ID is that uid, so a browser can
+// post only one review. New reviews start hidden; approve one by setting
+// `approved` to true in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reviews/{uid} {
+      allow read: if resource.data.approved == true
+                  || (request.auth != null && request.auth.uid == uid);
+
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && isValidReview(request.resource.data);
+
+      // Only you change or remove reviews, from the console.
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+
+  function isValidReview(d) {
+    return d.keys().hasOnly(['name', 'rating', 'text', 'createdAt', 'approved'])
+        && d.keys().hasAll(['name', 'rating', 'text', 'createdAt', 'approved'])
+        && d.name is string && d.name.trim().size() >= 1 && d.name.size() <= 40
+        && d.rating is int && d.rating >= 1 && d.rating <= 5
+        && d.text is string && d.text.trim().size() >= 10 && d.text.size() <= 1000
+        && d.createdAt == request.time
+        && d.approved == false;
+  }
+}

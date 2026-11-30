@@ -135,6 +135,37 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .faq .a{padding:0 0 22px;color:var(--soft)}
 .faq ol{margin:8px 0 0;padding-left:20px}
 .faq code{font-size:13.5px;background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.reviews{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.score{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--soft);font-size:15px}
+.score b{font:800 40px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.stars{color:#FFB340;letter-spacing:2px;font-size:18px;white-space:nowrap}
+.stars .off{color:color-mix(in srgb,var(--soft) 35%,transparent)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.rlist article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.rlist p{margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
+.rlist footer{padding:0;margin-top:14px;font-size:14px;color:var(--soft)}
+.rlist footer b{color:var(--ink);font-weight:600}
+.rnote{color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:22px}
+.rform{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,32px);display:grid;gap:16px}
+.rform h3{font-size:22px}
+.rform label,.rform legend{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.rform fieldset{border:0;padding:0;margin:0}
+.rform input[type=text],.rform textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rform textarea{min-height:132px;resize:vertical}
+.rform input[type=text]:focus-visible,.rform textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:1px;border-color:var(--teal)}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{margin:0;font-size:32px;line-height:1;color:color-mix(in srgb,var(--soft) 35%,transparent);cursor:pointer;padding:2px}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#FFB340}
+.rate input:focus-visible+label{outline:3px solid #b5e0ff;outline-offset:2px;border-radius:6px}
+.rform .count{float:right;font-weight:400;color:var(--soft);font-size:13px}
+.rform button{justify-self:start;border:0;cursor:pointer;background:var(--teal);color:light-dark(#fff,#07101b)}
+.rform button:hover{filter:brightness(1.08)}
+.rform button[disabled]{opacity:.6;cursor:default}
+.rform small{color:var(--soft);font-size:13px}
+.rmsg{font-size:15px;border-radius:12px;padding:12px 14px}
+.rmsg.ok{background:color-mix(in srgb,var(--pow) 16%,transparent)}
+.rmsg.err{background:color-mix(in srgb,var(--warn) 16%,transparent)}
 .end{background:linear-gradient(180deg,var(--hero2),var(--hero1));color:#fff;text-align:center}
 .end img{width:96px;height:96px;margin:0 auto 22px}
 .end p{color:rgba(255,255,255,.85);margin:14px auto 28px;max-width:32em;font-size:17px}
@@ -142,7 +173,7 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--soft)}
-@media (max-width:960px){.duo{grid-template-columns:minmax(0,1fr)}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:960px){.duo,.reviews{grid-template-columns:minmax(0,1fr)}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.hero-top,.head,.split{grid-template-columns:minmax(0,1fr)}.split.rev>.shot{order:0}.shot img{max-height:560px}.starts{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 @media (max-width:600px){.screen{aspect-ratio:4/5}.win{display:none}.panel{right:50%;transform:translateX(50%)}.menubar .dim.t{display:none}.duo article{grid-template-columns:minmax(0,1fr)}.priv{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:no-preference){.panel{animation:drop .7s cubic-bezier(.2,.8,.2,1) .2s both}@keyframes drop{from{opacity:0;translate:0 -18px}to{opacity:1;translate:0 0}}}
@@ -159,6 +190,7 @@ footer a{color:var(--soft)}
       <a href="#manage-files">Manage Files</a>
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
+      <a href="#reviews">Reviews</a>
     </div>
     <a class="btn main" href="https://github.com/bodhiswattam05/Vitals/releases/download/v1.4/Vitals-1.4.dmg">Download</a>
   </div>
@@ -370,6 +402,45 @@ footer a{color:var(--soft)}
   </div>
 </section>
 
+<section class="band" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <h2>What people think</h2>
+      <p>Using Vitals? Tell others what works for you and what could be better. No account needed.</p>
+    </div>
+    <div class="reviews">
+      <div>
+        <div class="score" id="score" hidden></div>
+        <div class="rlist" id="rlist" aria-live="polite"><p class="rnote">Loading reviews…</p></div>
+      </div>
+      <form class="rform" id="rform" novalidate>
+        <h3>Write a review</h3>
+        <fieldset>
+          <legend>Your rating</legend>
+          <div class="rate">
+            <input type="radio" name="rating" id="r5" value="5" aria-label="5 stars"><label for="r5" title="5 stars" aria-hidden="true">★</label>
+            <input type="radio" name="rating" id="r4" value="4" aria-label="4 stars"><label for="r4" title="4 stars" aria-hidden="true">★</label>
+            <input type="radio" name="rating" id="r3" value="3" aria-label="3 stars"><label for="r3" title="3 stars" aria-hidden="true">★</label>
+            <input type="radio" name="rating" id="r2" value="2" aria-label="2 stars"><label for="r2" title="2 stars" aria-hidden="true">★</label>
+            <input type="radio" name="rating" id="r1" value="1" aria-label="1 star"><label for="r1" title="1 star" aria-hidden="true">★</label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="rname">Name</label>
+          <input type="text" id="rname" name="name" maxlength="40" autocomplete="nickname" placeholder="How your name appears">
+        </div>
+        <div>
+          <label for="rtext">Your thoughts <span class="count" id="rcount">0 / 1000</span></label>
+          <textarea id="rtext" name="text" maxlength="1000" placeholder="What do you use Vitals for? What would you change?"></textarea>
+        </div>
+        <div class="rmsg" id="rmsg" role="status" hidden></div>
+        <button class="btn" type="submit" id="rsend">Send review</button>
+        <small>We keep only your name, rating and words. Reviews appear here after a quick check.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="band end">
   <div class="wrap">
     <img src="img/icon.png" alt="">
@@ -416,6 +487,122 @@ footer a{color:var(--soft)}
     if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
 }
+</script>
+<script type="module">
+// Reviews live in Firestore (project vitals-reviews). Visitors sign in anonymously,
+// only when they send a review, so nobody needs an account. firestore.rules allows
+// one review per browser and shows a review only after it is approved in the console.
+const config = {
+  apiKey: "AIzaSyBVsqiC-Laq2VkZ2iqbwuYgb50vTDXuMZQ",
+  authDomain: "vitals-reviews.firebaseapp.com",
+  projectId: "vitals-reviews",
+  appId: "1:589380072146:web:d0722da06b3ca71215b30b"
+};
+const sdk = "https://www.gstatic.com/firebasejs/13.4.0/";
+const sentKey = "vitals-review-sent";
+
+const $ = id => document.getElementById(id);
+const list = $("rlist"), score = $("score"), form = $("rform"), msg = $("rmsg"), send = $("rsend"), text = $("rtext");
+
+const stars = n => {
+  const s = document.createElement("span");
+  s.className = "stars";
+  s.setAttribute("aria-label", `${n} out of 5 stars`);
+  s.innerHTML = "★".repeat(n) + `<span class="off">${"★".repeat(5 - n)}</span>`;
+  return s;
+};
+const note = t => { const p = document.createElement("p"); p.className = "rnote"; p.textContent = t; return p; };
+const say = (t, kind) => { msg.hidden = false; msg.className = `rmsg ${kind}`; msg.textContent = t; };
+const month = new Intl.DateTimeFormat(undefined, { month: "short", year: "numeric" });
+
+let fb;
+const load = () => fb ??= Promise.all([
+  import(sdk + "firebase-app.js"),
+  import(sdk + "firebase-firestore-lite.js")
+]).then(([app, fs]) => {
+  const a = app.initializeApp(config);
+  return { a, fs, db: fs.getFirestore(a) };
+});
+
+async function showReviews() {
+  try {
+    const { fs, db } = await load();
+    const q = fs.query(fs.collection(db, "reviews"), fs.where("approved", "==", true), fs.orderBy("createdAt", "desc"), fs.limit(30));
+    const docs = (await fs.getDocs(q)).docs.map(d => d.data());
+    list.replaceChildren();
+    if (!docs.length) { list.append(note("No reviews yet. Be the first to write one.")); return; }
+    const avg = docs.reduce((t, d) => t + d.rating, 0) / docs.length;
+    const b = document.createElement("b");
+    b.textContent = avg.toFixed(1);
+    const count = document.createElement("span");
+    count.textContent = `from ${docs.length} review${docs.length === 1 ? "" : "s"}`;
+    score.replaceChildren(b, stars(Math.round(avg)), count);
+    score.hidden = false;
+    for (const d of docs) {
+      const card = document.createElement("article");
+      const p = document.createElement("p");
+      p.textContent = d.text;
+      const by = document.createElement("footer");
+      const name = document.createElement("b");
+      name.textContent = d.name;
+      by.append(name, d.createdAt ? ` · ${month.format(d.createdAt.toDate())}` : "");
+      card.append(stars(d.rating), p, by);
+      list.append(card);
+    }
+  } catch {
+    list.replaceChildren(note("Reviews couldn't load right now. Try again later."));
+  }
+}
+
+function done() {
+  form.querySelectorAll("input,textarea,button").forEach(el => el.disabled = true);
+  say("Thanks! Your review will appear here once it's checked.", "ok");
+}
+
+text.addEventListener("input", () => { $("rcount").textContent = `${text.value.length} / 1000`; });
+if (localStorage.getItem(sentKey)) done();
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const rating = Number(form.rating.value);
+  const name = $("rname").value.trim();
+  const body = text.value.trim();
+  if (!rating) return say("Pick a star rating.", "err");
+  if (!name) return say("Add a name. A first name is fine.", "err");
+  if (body.length < 10) return say("Write a little more, at least 10 characters.", "err");
+
+  send.disabled = true;
+  send.textContent = "Sending…";
+  try {
+    const { a, fs, db } = await load();
+    const auth = await import(sdk + "firebase-auth.js");
+    const au = auth.getAuth(a);
+    await au.authStateReady();
+    const user = au.currentUser ?? (await auth.signInAnonymously(au)).user;
+    await fs.setDoc(fs.doc(db, "reviews", user.uid), {
+      name, rating, text: body, createdAt: fs.serverTimestamp(), approved: false
+    });
+    localStorage.setItem(sentKey, "1");
+    done();
+  } catch (err) {
+    // The rules refuse a second review from the same browser.
+    if (err?.code === "permission-denied") {
+      localStorage.setItem(sentKey, "1");
+      done();
+      say("You've already sent a review from this browser. Thanks!", "ok");
+    } else {
+      say("Your review couldn't be sent. Check your connection and try again.", "err");
+    }
+  } finally {
+    send.textContent = "Send review";
+    if (!localStorage.getItem(sentKey)) send.disabled = false;
+  }
+});
+
+// Load Firebase only when the section is close to the screen.
+new IntersectionObserver((entries, obs) => {
+  if (entries.some(en => en.isIntersecting)) { obs.disconnect(); showReviews(); }
+}, { rootMargin: "600px" }).observe($("reviews"));
 </script>
 </body>
 </html>
