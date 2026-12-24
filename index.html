@@ -244,6 +244,9 @@ footer a{color:var(--soft)}
           <a href="#keep-awake">Keep Awake</a>
           <a href="#manage-files">Manage Files</a>
           <a href="#clipboard">Clipboard</a>
+          <a href="#sound-light">Sound and light</a>
+          <a href="#panel-sections">Your panel</a>
+          <a href="#more">Trackpad and menu bar</a>
         </div>
       </details>
       <a href="#trust">Trust</a>
@@ -259,7 +262,7 @@ footer a{color:var(--soft)}
   <div class="wrap hero-top">
     <div>
       <h1>Your Mac's vital signs, one click away</h1>
-      <p class="sub">Vitals lives in your menu bar and tells you in one sentence whether anything needs attention. If something does, it names the app slowing your Mac and lets you quit it. It also keeps your Mac awake, controls the fans, remembers what you copy, tidies folders and removes apps cleanly.</p>
+      <p class="sub">Vitals lives in your menu bar and tells you in one sentence whether anything needs attention. If something does, it names the app slowing your Mac and lets you quit it. It also keeps your Mac awake, controls the fans, sets each app's volume, remembers what you copy, tidies folders and removes apps cleanly.</p>
     </div>
     <div class="cta">
       <a class="btn main big" href="https://github.com/bodhiswattam05/Vitals/releases/download/v1.9/Vitals-1.9.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download Vitals – Free for Mac</a>
@@ -428,7 +431,9 @@ footer a{color:var(--soft)}
       <p class="lead">Turn on clipboard history and Vitals keeps the text, images and files you copy. Press <span class="keys">⇧⌘V</span> in any app to find one again, then paste it with <span class="keys">⌘V</span>.</p>
       <ul class="ticks">
         <li><b>Find it fast:</b> search as you type, move with the arrow keys and press Return, or press ⌘1 to ⌘9.</li>
-        <li><b>Pin what you reuse.</b> Pinned entries stay at the top and are never cleared.</li>
+        <li><b>Pin what you reuse.</b> Pinned entries stay at the top. Clearing leaves them unless you choose to include them.</li>
+        <li><b>Clear by period:</b> the past day, week, month or year, or all of it. Vitals shows how many items go and asks first.</li>
+        <li><b>Paste after picking,</b> if you turn it on: the item goes straight into the app you were using. This needs Accessibility.</li>
         <li><b>Preview</b> long text and images before you copy them.</li>
         <li><b>Your shortcut:</b> pick a different one in the Clipboard screen.</li>
         <li><b>Private:</b> off until you turn it on, saved only on this Mac, and copies that password managers mark as private are skipped.</li>
@@ -445,6 +450,58 @@ footer a{color:var(--soft)}
       <div><h3>The Clipboard screen</h3><p>Open the Clipboard tile in the panel to turn history on, choose your shortcut, and search, reorder, pin, copy or delete entries.</p></div>
       <div><img class="d" src="img/clipboard-panel.webp" alt="The Clipboard screen in the Vitals panel, with Save clipboard history on, the ⇧⌘V shortcut and a list of entries" loading="lazy"><img class="l" src="img/clipboard-panel-light.webp" alt="The Clipboard screen in light appearance" loading="lazy"></div>
     </article>
+  </div>
+</section>
+
+<section class="band tint" id="sound-light">
+  <div class="wrap split">
+    <div class="copy">
+      <h2>Sound, keyboard light and brightness</h2>
+      <p class="lead">Set the volume, the keyboard light and the display brightness from the menu bar. The sliders follow the keys and Control Center, so they show the level your Mac is using.</p>
+      <ul class="ticks">
+        <li><b>Audio Mixer:</b> choose the output, system sounds and microphone devices, set their levels, and mute the output with one click.</li>
+        <li><b>Each app's volume:</b> from 0 to 200%, with its own mute button and output device. Needs macOS 14.2 or later.</li>
+        <li><b>Keyboard light,</b> on Macs with a backlit keyboard: a slider in the panel, or <span class="keys">⌃⌥⌘↑</span> and <span class="keys">⌃⌥⌘↓</span> from any app.</li>
+        <li><b>Display brightness:</b> a slider for the built-in display, under Keyboard light. Hidden on Macs without one.</li>
+        <li>A slider you're dragging stays under your control. When you let go, it shows the level the Mac took.</li>
+      </ul>
+    </div>
+    <div class="shot">
+      <img class="d" src="img/keyboard-light-brightness.webp" alt="The Keyboard light and Display brightness tiles in the Vitals panel, each with a percentage and a slider" loading="lazy">
+      <img class="l" src="img/keyboard-light-brightness-light.webp" alt="The Keyboard light and Display brightness tiles in light appearance" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="panel-sections">
+  <div class="wrap split rev">
+    <div class="copy">
+      <h2>Choose what the panel shows</h2>
+      <p class="lead">In Settings, drag sections between Shown and Available, and drag within Shown to change the order. The panel changes right away, and Vitals keeps your choice.</p>
+      <ul class="ticks">
+        <li><b>Eleven sections:</b> Processor, Graphics, Memory, Network, Power, Battery, Disk, Keep Awake, Keyboard light, Display brightness and Feature shortcuts.</li>
+        <li><b>No dragging needed:</b> each row also has a + or − button.</li>
+        <li><b>Reset to Default</b> puts back the usual order.</li>
+      </ul>
+    </div>
+    <div class="shot">
+      <img class="d" src="img/settings-sections-picker.webp" alt="Settings, Menu bar window: the Shown and Available lists of panel sections, with Reset to Default" loading="lazy">
+      <img class="l" src="img/settings-sections-picker-light.webp" alt="The menu bar window picker in light appearance" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap">
+    <div class="head">
+      <h2>Trackpad edges, menu bar icons and window previews</h2>
+      <p>Three more tools. Each one is off until you turn it on.</p>
+    </div>
+    <div class="starts">
+      <div><b>Trackpad edges</b><span>Slide one finger along the right edge for volume, the left edge for brightness and the top edge for the keyboard light. Swipe the bottom edge to change tracks. Needs Accessibility.</span></div>
+      <div><b>Hide menu bar icons</b><span>An arrow in the menu bar hides the icons to its left. Hold ⌘ and drag icons to its left to hide them.</span></div>
+      <div><b>Window Previews</b><span>Point at an app in the Dock to see its windows, or hold ⌘ and press Tab to move through windows. Needs Screen Recording and Accessibility.</span></div>
+    </div>
   </div>
 </section>
 
